@@ -1,0 +1,24 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+data = {
+    "Student": ["Ali", "Sara", "Mona", "Omar", "Laila"],
+    "Math": [85, 90, 78, 88, 95],
+    "Science": [80, 92, 75, 85, 93],
+    "English": [88, 95, 82, 80, 90]
+}
+
+df = pd.DataFrame(data)
+
+print(df)
+
+df["Average"] = (df["Math"] + df["Science"] + df["English"]) / 3
+
+print("\nStudent Average:")
+print(df[["Student", "Average"]])
+
+plt.bar(df["Student"], df["Average"])
+plt.xlabel("Students")
+plt.ylabel("Average Score")
+plt.title("Student Performance Analysis")
+plt.show()
